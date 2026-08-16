@@ -14,7 +14,8 @@ authors = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "mcp>=1.2.0",
+    # Pinned <2: FastMCP ships as `mcp.server.fastmcp` in the 1.x SDK; mcp 2.0 removed that path.
+    "mcp>=1.2.0,<2",
     "httpx>=0.27.0",
     "dnspython>=2.6.0",
 ]
