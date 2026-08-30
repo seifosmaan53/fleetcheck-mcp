@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/seifosmaan53/fleetcheck-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/seifosmaan53/fleetcheck-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://pypi.org/project/fleetcheck-mcp/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 
 **An MCP server that gives Claude safe, read-only network & service diagnostics — ping, DNS, HTTP health, TLS expiry, single-port checks, traceroute, and whole-fleet sweeps.**
 
@@ -28,10 +28,15 @@ Every tool returns a structured dict. Failures — host down, DNS miss, timeout,
 
 Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/) (for `uvx`), or plain pip.
 
+> **Installs from this repo for now.** A PyPI release is set up (trusted publishing,
+> see `.github/workflows/publish.yml`) but hasn't been cut yet, so `uvx fleetcheck-mcp`
+> and `pip install fleetcheck-mcp` won't resolve. Use the Git commands below — they
+> install the same package.
+
 ### Claude Code
 
 ```bash
-claude mcp add fleetcheck -- uvx fleetcheck-mcp
+claude mcp add fleetcheck -- uvx --from git+https://github.com/seifosmaan53/fleetcheck-mcp fleetcheck-mcp
 ```
 
 ### Claude Desktop
@@ -43,16 +48,20 @@ Add to your `claude_desktop_config.json`:
   "mcpServers": {
     "fleetcheck": {
       "command": "uvx",
-      "args": ["fleetcheck-mcp"]
+      "args": [
+        "--from",
+        "git+https://github.com/seifosmaan53/fleetcheck-mcp",
+        "fleetcheck-mcp"
+      ]
     }
   }
 }
 ```
 
-### From PyPI directly
+### With pip
 
 ```bash
-pip install fleetcheck-mcp
+pip install git+https://github.com/seifosmaan53/fleetcheck-mcp
 fleetcheck-mcp   # runs the server over stdio
 ```
 
